@@ -28,7 +28,7 @@ Note: The default control sample is `siNT`. If your control has a different name
    pip install flask
    python app.py
    ```
-2. 2. Open your browser and go to: http://127.0.0.1:5001
+2. Open your browser and go to: http://127.0.0.1:5001
 3. Upload your CSV file (or click **Download CSV Template** to get an example file).
 4. Click **Analyze Assay Data** to view the calculated results table.
 
