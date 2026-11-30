@@ -16,8 +16,8 @@ def analyze_plaque_assay(csv_source, control_sample: str = "siNT") -> dict:
     """
     # Check whether csv_source is a file path string or an already open stream
     if isinstance(csv_source, str):
-        with open(csv_source, mode="r", encoding="utf-8") as file:
-            return _parse_and_calculate(file, control_sample)
+        with open(csv_source, mode="r", encoding="utf-8-sig") as f:
+            return _parse_and_calculate(f, control_sample)
     else:
         return _parse_and_calculate(csv_source, control_sample)
 
@@ -99,11 +99,7 @@ def display_results(results: dict) -> None:
 # Terminal interface (Old System runner)
 if __name__ == "__main__":
     # Look for the CSV file in the current folder, fallback to day03
-    data_file = (
-        "plaque_data.csv"
-        if os.path.exists("plaque_data.csv")
-        else "day03/plaque_data.csv"
-    )
+    data_file = os.path.join(os.path.dirname(__file__), "data.csv")
 
     print(f"Reading data from: {data_file}")
     output = analyze_plaque_assay(data_file)
